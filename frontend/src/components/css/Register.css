@@ -1,0 +1,251 @@
+/* 🌍 ===== Background Styling ===== */
+.register-container {
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: url('https://t4.ftcdn.net/jpg/02/76/78/95/360_F_276789571_YOrTaK4EfQetFYynFdXpLHH9tj9NmMXA.jpg') no-repeat center center/cover;
+  position: relative;
+  overflow: hidden;
+  padding: 40px 0;
+}
+
+/* Blur overlay */
+.register-container::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 100%;
+  backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 1;
+}
+
+/* 🧊 ===== Glass Form Container ===== */
+.register-form {
+  position: relative;
+  z-index: 2;
+  width: 420px;
+  padding: 35px 25px;
+  border-radius: 16px;
+  background: rgba(15, 23, 42, 0.65);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.45);
+  text-align: center;
+  color: #f1f5f9;
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+/* Fade-in animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Headings ===== */
+.register-main-heading {
+  font-size: 1.3rem;
+  margin-bottom: 15px;
+  font-weight: bold;
+  color: #38bdf8;
+  line-height: 1.4;
+}
+
+.register-sub-heading {
+  margin-bottom: 18px;
+  font-size: 1.6rem;
+  font-weight: 600;
+  color: #e0f2fe;
+}
+
+/* ===== Inputs & Select ===== */
+.register-form input,
+.register-form select {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  font-size: 0.95rem;
+  outline: none;
+  transition: 0.3s;
+}
+
+.register-form input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.register-form select:invalid {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.register-form select option {
+  background-color: rgba(15, 23, 42, 0.95);
+  color: #f1f5f9;
+}
+
+.register-form input:focus,
+.register-form select:focus {
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid #38bdf8;
+}
+
+/* ===== Buttons ===== */
+.register-form button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+  color: #fff;
+  transition: 0.3s;
+}
+
+.register-form button:hover {
+  background: linear-gradient(90deg, #0284c7, #0ea5e9);
+}
+
+/* ===== Footer Text ===== */
+.register-form p {
+  margin-top: 15px;
+  font-size: 0.9rem;
+  color: #cbd5e1;
+}
+
+.register-form a {
+  color: #38bdf8;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.register-form a:hover {
+  text-decoration: underline;
+}
+
+/* ===================== RESPONSIVE DESIGN ===================== */
+
+/* 🖥️ Large Desktop (1440px and above) */
+@media (min-width: 1440px) {
+  .register-form {
+    width: 450px;
+    padding: 40px 30px;
+  }
+  .register-main-heading { font-size: 1.5rem; }
+  .register-sub-heading { font-size: 1.8rem; }
+}
+
+/* 💻 Laptops (1024px - 1439px) */
+@media (max-width: 1439px) {
+  .register-form {
+    width: 400px;
+    padding: 30px 25px;
+  }
+  .register-main-heading { font-size: 1.2rem; }
+  .register-sub-heading { font-size: 1.5rem; }
+}
+
+/* 📱 Tablets (768px - 1023px) */
+@media (max-width: 1023px) {
+  .register-form {
+    width: 80%;
+    padding: 25px 20px;
+  }
+  .register-main-heading { font-size: 1rem; }
+  .register-sub-heading { font-size: 1.3rem; }
+  .register-form input,
+  .register-form select {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+  .register-form button {
+    font-size: 0.95rem;
+    padding: 11px;
+  }
+}
+
+/* 📱 Mobile (481px - 767px) */
+@media (max-width: 767px) {
+  .register-form {
+    width: 90%;
+    padding: 22px 18px;
+  }
+  .register-main-heading { font-size: 0.95rem; }
+  .register-sub-heading { font-size: 1.2rem; }
+  .register-form input,
+  .register-form select {
+    font-size: 0.85rem;
+    padding: 9px;
+  }
+  .register-form button {
+    font-size: 0.9rem;
+    padding: 10px;
+  }
+  .register-form p {
+    font-size: 0.85rem;
+  }
+}
+
+/* 📞 Small Mobile (up to 480px) */
+@media (max-width: 480px) {
+  .register-container {
+    padding: 20px 0;
+  }
+  .register-form {
+    width: 95%;
+    padding: 18px 15px;
+    border-radius: 12px;
+  }
+  .register-main-heading {
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+  }
+  .register-sub-heading {
+    font-size: 1rem;
+    margin-bottom: 15px;
+  }
+  .register-form input,
+  .register-form select {
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+  .register-form button {
+    font-size: 0.85rem;
+    padding: 9px;
+  }
+  .register-form p {
+    font-size: 0.75rem;
+  }
+}
+
+/* 🧭 Ultra-small phones (<=360px) */
+@media (max-width: 360px) {
+  .register-form {
+    width: 98%;
+    padding: 15px 10px;
+  }
+  .register-main-heading {
+    font-size: 0.75rem;
+  }
+  .register-sub-heading {
+    font-size: 0.9rem;
+  }
+  .register-form input,
+  .register-form select {
+    font-size: 0.75rem;
+    padding: 7px;
+  }
+  .register-form button {
+    font-size: 0.8rem;
+    padding: 8px;
+  }
+}

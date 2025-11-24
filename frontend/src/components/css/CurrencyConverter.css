@@ -1,0 +1,167 @@
+/* ================= CURRENCY CONVERTER ================= */
+.currency-converter {
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+}
+
+
+
+/* Converter Body */
+.converter-body {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 30px;
+  background: rgba(5, 32, 71, 0.55); /* glass blue */
+  border-radius: 16px;
+  box-shadow: 0px 6px 15px rgba(0, 0, 0, 0.4);
+  text-align: center;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  animation: fadeIn 0.8s ease-in-out;
+}
+
+.converter-body h2 {
+  color: #4cc9f0;
+  margin-bottom: 25px;
+  font-size: 1.6rem;
+  font-weight: 600;
+}
+
+/* Currency row */
+.currency-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+select {
+  position: relative;
+  display: inline-block;
+}
+
+/* Force dropdown list to open below */
+select option {
+  position: relative;
+}
+
+/* Wrapper to ensure dropdown always opens downward */
+.select-wrapper {
+  position: relative;
+  overflow: visible;
+}
+
+.currency-select {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.9); /* white background */
+  color: #041d3d; /* dark text */
+  min-width: 220px;
+  transition: 0.3s;
+}
+
+/* Custom Dropdown */
+.custom-dropdown {
+  position: relative;
+  width: 220px;
+  font-size: 1rem;
+  text-align: left;
+}
+
+.dropdown-selected {
+  padding: 12px;
+  border-radius: 10px;
+  
+  background: rgba(13, 33, 65, 0.9); /* dark navy */
+  color: #4cc9f0; /* cyan text */
+  cursor: pointer;
+  border: 2px solid ;border-color: #07111f;
+  transition: 0.3s;
+}
+
+.dropdown-selected:hover {
+  border: 2px solid #4cc9f0;
+  background: rgba(10, 25, 47, 1); /* solid navy */
+}
+
+.dropdown-list {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background: rgba(5, 32, 71, 0.95); /* dropdown dark bg */
+  border-radius: 10px;
+  margin-top: 5px;
+  max-height: 200px;
+  overflow-y: auto;
+  box-shadow: 0px 4px 12px rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+
+.dropdown-item {
+  padding: 10px;
+  cursor: pointer;
+  color: #fff; /* white text */
+  transition: 0.2s;
+}
+
+.dropdown-item:hover {
+  background: #4cc9f0; /* cyan hover */
+  color: #0a1a2f; /* dark text on hover */
+}
+
+/* Input Fields */
+.amount-row input {
+  flex: 1;
+  padding: 12px;
+  margin: 20px;
+  border: 2px solid ;border-color: #07111f;
+  border-radius: 10px;
+  background: rgba(13, 33, 65, 0.9); /* dark navy */
+  color: #4cc9f0; /* cyan text */
+  font-size: 1rem;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.amount-row input:focus {
+  outline: none;
+  border: 2px solid #4cc9f0;
+  background: rgba(10, 25, 47, 1); /* solid navy */
+}
+
+
+/* Convert Button */
+.convert-btn {
+  width: 50%;
+  padding: 14px;
+  background: #4cc9f0;
+  border: none;
+  border-radius: 12px;
+  color: #0a1a2f;
+  font-size: 1rem;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.convert-btn:hover:not(:disabled) {
+  background: #72ddf7;
+  transform: scale(1.04);
+}
+
+.convert-btn:disabled {
+  background: rgba(76, 201, 240, 0.5);
+  cursor: not-allowed;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(15px); }
+  to { opacity: 1; transform: translateY(0); }
+}
